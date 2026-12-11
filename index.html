@@ -1,24 +1,34 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal academic and research portfolio.">
+  <meta name="description" content="Sukanya Saha — M.Tech (AI, CSE) researcher at NIT Silchar specializing in Machine Learning, Agricultural Informatics, Computer Vision, and Explainable AI.">
   <title>Sukanya Saha | Research Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>
+    /* Without JavaScript the interactive widgets can't switch, so show everything instead. */
+    .tab-list, .project-toolbar, .project-arrow, .composer { display: none; }
+    .tab-panel[hidden] { display: block; }
+    .panel-heading { display: block; }
+    .project-panel { grid-template-rows: 1fr; }
+  </style></noscript>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home">SS<span>.</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
         <a href="#about">About</a><a href="#research">Research</a>
-        <a href="#projects">Projects</a><a href="#contact" class="nav-contact">Contact</a>
+        <a href="#projects">Projects</a><a href="#updates">Profile</a>
+        <a href="#contact" class="nav-contact">Contact</a>
       </div>
     </nav>
   </header>
@@ -26,32 +36,29 @@
   <main>
     <section class="hero container" id="home">
       <div class="hero-copy">
-        <p class="eyebrow">RESEARCH • ROBOTICS • ARTIFICIAL INTELLIGENCE</p>
-        <h1>Building intelligent systems that can <span>learn, reason, and act.</span></h1>
-        <p class="intro">Hello, I'm <strong>Sukanya Saha</strong>, a Research Scholar / AI & Robotics Enthusiast. My interests include robotics, Physical AI, and machine learning, with a focus on enabling robots to acquire and generalize skills through interaction.</p>
+        <p class="eyebrow">M.TECH (AI) • NIT SILCHAR • MACHINE LEARNING &amp; DATA SCIENCE</p>
+        <h1>Building intelligent systems for <span>data-driven prediction and insight.</span></h1>
+        <p class="intro">Hello, I'm <strong>Sukanya Saha</strong>, an M.Tech scholar in Artificial Intelligence (CSE) at NIT Silchar. My research spans machine learning, stacked ensemble modeling, agricultural informatics, computer vision, and explainable AI.</p>
         <div class="hero-actions">
           <a class="button primary" href="#projects">Explore my work <span>↗</span></a>
           <a class="button secondary" href="#contact">Get in touch</a>
         </div>
         <div class="quick-facts">
-          <div><strong>Research focus</strong><span>Physical AI & Robotics</span></div>
-          <div><strong>Based in</strong><span>India</span></div>
+          <div><strong>Research focus</strong><span>ML, Smart Farming &amp; Computer Vision</span></div>
+          <div><strong>Based in</strong><span>Berhampore, West Bengal, India</span></div>
         </div>
       </div>
-      <div class="hero-art" aria-label="Abstract geometric illustration">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="art-label">LEARN <i>→</i> ADAPT <i>→</i> ACT</div>
-        <div class="art-caption">Curiosity-driven research<br>for the physical world.</div>
+      <div class="hero-art" id="neuralHologram">
+        <div class="art-caption">Data-driven AI research<br>for real-world impact.</div>
       </div>
     </section>
 
     <section class="section soft" id="about">
       <div class="container section-grid">
-        <div><p class="eyebrow">01 / ABOUT</p><h2>Curious about intelligence in the real world.</h2></div>
+        <div><p class="eyebrow">01 / ABOUT</p><h2>Advancing machine learning for real-world problems.</h2></div>
         <div class="section-body">
-          <p>I am developing my interests at the intersection of artificial intelligence, robotics, and intelligent autonomous systems. I am particularly interested in how robots can learn useful skills, understand unfamiliar objects and environments, and adapt their actions with limited human supervision.</p>
-          <p>This website is a space to share my research interests, technical projects, learning journey, and academic updates.</p>
+          <p>I am pursuing my M.Tech in Computer Science and Engineering with an Artificial Intelligence specialization at the National Institute of Technology Silchar (NIT Silchar), following a B.Tech in CSE from MAKAUT, West Bengal, where I graduated as College Topper with an 8.95 CPI.</p>
+          <p>My research centers on precision crop yield prediction, missing value imputation, outlier detection, feature selection, and stacked ensemble learning, alongside explainable AI and computer vision. Working primarily in Python, C, C++, Java, OpenCV, SQL, and LaTeX, I aim to contribute to teaching, research, and development in Computer Science and Artificial Intelligence.</p>
           <a class="text-link" href="#contact">Connect with me <span>↗</span></a>
         </div>
       </div>
@@ -61,21 +68,438 @@
       <p class="eyebrow">02 / RESEARCH INTERESTS</p>
       <h2>Questions that motivate me.</h2>
       <div class="interest-grid">
-        <article class="interest-card"><span class="number">01</span><h3>Physical AI & Generalist Robotics</h3><p>How can robots build reusable knowledge and generalize skills across objects, tasks, and environments?</p></article>
-        <article class="interest-card"><span class="number">02</span><h3>Robot Learning & Manipulation</h3><p>Learning manipulation through demonstrations, interaction, feedback, and data-efficient adaptation.</p></article>
-        <article class="interest-card"><span class="number">03</span><h3>Vision-Language-Action Systems</h3><p>Connecting semantic understanding and spatial reasoning with reliable, physically grounded actions.</p></article>
-        <article class="interest-card"><span class="number">04</span><h3>Explainable AI</h3><p>Understanding how AI systems make decisions and how their behaviour can be interpreted and evaluated.</p></article>
+        <article class="interest-card"><span class="number">01</span><h3>Machine Learning &amp; Ensemble Systems</h3><p>Designing comparative regression and stacked ensemble frameworks such as Stacked SVR and Random Forest for high-precision predictive modeling.</p></article>
+        <article class="interest-card"><span class="number">02</span><h3>Agricultural Informatics &amp; Smart Farming</h3><p>Applying machine learning analytics, sensor attributes, and robust preprocessing pipelines to precision crop yield prediction.</p></article>
+        <article class="interest-card"><span class="number">03</span><h3>Computer Vision &amp; Pattern Recognition</h3><p>Building automated object detection and visual analytics systems using Deep Learning, OpenCV, and YOLOv8 for real-world scenes.</p></article>
+        <article class="interest-card"><span class="number">04</span><h3>Explainable AI &amp; Data Science</h3><p>Evaluating trending XAI algorithms alongside missing value imputation, outlier detection, and feature selection for trustworthy, interpretable models.</p></article>
       </div>
     </section>
 
-    
+    <!-- ===== 03 / PROJECTS: topic filter + expandable case studies ===== -->
+    <section class="project-section" id="projects">
+      <div class="container">
+        <p class="eyebrow">03 / PROJECTS</p>
+        <h2>Where those questions become experiments.</h2>
+
+        <div class="project-toolbar">
+          <div class="chip-row" role="group" aria-label="Filter projects by topic">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="smart-farming" aria-pressed="false">Smart Farming</button>
+            <button class="chip" type="button" data-filter="data-science" aria-pressed="false">Data Preprocessing</button>
+            <button class="chip" type="button" data-filter="xai" aria-pressed="false">Explainable AI</button>
+            <button class="chip" type="button" data-filter="computer-vision" aria-pressed="false">Computer Vision</button>
+          </div>
+          <p class="project-count" id="projectCount" role="status">Showing all 5 projects</p>
+        </div>
+
+        <div class="project-list">
+          <article class="project is-open" data-tags="smart-farming data-science">
+            <h3 class="project-heading">
+              <button class="project-toggle" type="button" id="project-1-toggle" aria-expanded="true" aria-controls="project-1-panel" aria-labelledby="project-1-title" aria-describedby="project-1-status project-1-summary">
+                <span class="project-index">2026</span>
+                <span class="project-main">
+                  <span class="project-meta"><span class="project-type">M.Tech Project · Smart Farming</span><span class="status" data-state="done" id="project-1-status">Published</span></span>
+                  <span class="project-title" id="project-1-title">A Smart Farming Model for Crop Yield Prediction Using Machine Learning Analytics</span>
+                  <span class="project-summary" id="project-1-summary">An intelligent machine learning framework for precision crop yield prediction using smart farming sensor data and agricultural attributes.</span>
+                  <span class="tags"><span>Python</span><span>Stacked SVR</span><span>Isolation Forest</span><span>BORUTA</span></span>
+                </span>
+                <span class="project-arrow" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="project-panel" id="project-1-panel" role="region" aria-labelledby="project-1-toggle">
+              <div class="project-panel-inner">
+                <div class="project-panel-body">
+                  <dl class="project-facts">
+                    <div><dt>Problem</dt><dd>Agricultural sensor datasets often suffer from missing values, outliers, and redundant features that degrade crop yield prediction reliability.</dd></div>
+                    <div><dt>Approach</dt><dd>Built an end-to-end preprocessing pipeline with missing value imputation, feature engineering, categorical encoding, and univariate/multivariate outlier detection (Mahalanobis Distance, Isolation Forest). Benchmarked 21 regression and ensemble models and evaluated RFE, SFFS, SBFS, BORUTA, Mutual Information, and Variance Threshold feature selection.</dd></div>
+                    <div><dt>Outcome</dt><dd>Identified Stacked Support Vector Regression (Stacked SVR) as the best-performing model, outperforming state-of-the-art approaches. Published at IEEE WcCST 2026 and disseminated across multiple IEEE conferences and Elsevier journal submissions.</dd></div>
+                  </dl>
+                  <div class="project-links">
+                    <a class="text-link" href="https://doi.org/10.1109/WcCST67302.2026.11496219" target="_blank" rel="noreferrer">IEEE Paper (DOI) <span>↗</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-tags="smart-farming data-science">
+            <h3 class="project-heading">
+              <button class="project-toggle" type="button" id="project-2-toggle" aria-expanded="false" aria-controls="project-2-panel" aria-labelledby="project-2-title" aria-describedby="project-2-status project-2-summary">
+                <span class="project-index">2026</span>
+                <span class="project-main">
+                  <span class="project-meta"><span class="project-type">Data Preprocessing · Smart Farming</span><span class="status" data-state="active" id="project-2-status">Accepted &amp; Under Review</span></span>
+                  <span class="project-title" id="project-2-title">Missing Value Imputation &amp; Feature Selection for Crop Yield Analytics</span>
+                  <span class="project-summary" id="project-2-summary">Comparative studies of missing value imputation, data refinement, and feature selection pipelines for high-precision agricultural datasets.</span>
+                  <span class="tags"><span>Python</span><span>Imputation</span><span>Feature Selection</span><span>Data Analytics</span></span>
+                </span>
+                <span class="project-arrow" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="project-panel" id="project-2-panel" role="region" aria-labelledby="project-2-toggle">
+              <div class="project-panel-inner">
+                <div class="project-panel-body">
+                  <dl class="project-facts">
+                    <div><dt>Problem</dt><dd>Incomplete agricultural records and high-dimensional sensor features introduce bias and variance into downstream predictive models.</dd></div>
+                    <div><dt>Approach</dt><dd>Systematically evaluated missing value imputation strategies alongside data refinement and feature selection methods (RFE, SFFS, SBFS, BORUTA, Mutual Information, and Variance Threshold) to isolate the most informative predictors.</dd></div>
+                    <div><dt>Outcome</dt><dd>Accepted at IEEE ICSCCC (hosted by NIT Jalandhar), with extended frameworks submitted to Expert Systems with Applications and Engineering Applications of Artificial Intelligence (Elsevier).</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-tags="smart-farming">
+            <h3 class="project-heading">
+              <button class="project-toggle" type="button" id="project-3-toggle" aria-expanded="false" aria-controls="project-3-panel" aria-labelledby="project-3-title" aria-describedby="project-3-status project-3-summary">
+                <span class="project-index">2026</span>
+                <span class="project-main">
+                  <span class="project-meta"><span class="project-type">Ensemble Learning · Smart Farming</span><span class="status" data-state="active" id="project-3-status">Communicated</span></span>
+                  <span class="project-title" id="project-3-title">EESCYP: Stacked Ensemble Learning Frameworks for Crop Yield Prediction</span>
+                  <span class="project-summary" id="project-3-summary">An ensemble expert system and integrated learning architecture combining advanced preprocessing with stacked regression models.</span>
+                  <span class="tags"><span>Python</span><span>SVR</span><span>Random Forest</span><span>Ensemble Learning</span></span>
+                </span>
+                <span class="project-arrow" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="project-panel" id="project-3-panel" role="region" aria-labelledby="project-3-toggle">
+              <div class="project-panel-inner">
+                <div class="project-panel-body">
+                  <dl class="project-facts">
+                    <div><dt>Problem</dt><dd>Individual regression models often struggle to capture complex non-linear interactions across heterogeneous crop and environmental variables.</dd></div>
+                    <div><dt>Approach</dt><dd>Designed EESCYP and data-driven integrated ensemble architectures pairing advanced preprocessing with Support Vector Regression, Stacked SVR, and Random Forest learners.</dd></div>
+                    <div><dt>Outcome</dt><dd>Demonstrated enhanced prediction accuracy across agricultural benchmarks; communicated to IEEE ICSIT 2026 (Nagpur) and IEEE CHANDICON 2026 (Chandigarh).</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-tags="xai">
+            <h3 class="project-heading">
+              <button class="project-toggle" type="button" id="project-4-toggle" aria-expanded="false" aria-controls="project-4-panel" aria-labelledby="project-4-title" aria-describedby="project-4-status project-4-summary">
+                <span class="project-index">2026</span>
+                <span class="project-main">
+                  <span class="project-meta"><span class="project-type">Explainable AI</span><span class="status" data-state="active" id="project-4-status">Communicated</span></span>
+                  <span class="project-title" id="project-4-title">Trending Explainable AI Algorithms: An Analytical Comparative Study</span>
+                  <span class="project-summary" id="project-4-summary">An analytical comparison of modern Explainable AI methods for interpreting complex machine learning models.</span>
+                  <span class="tags"><span>Explainable AI</span><span>Machine Learning</span><span>Pattern Recognition</span></span>
+                </span>
+                <span class="project-arrow" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="project-panel" id="project-4-panel" role="region" aria-labelledby="project-4-toggle">
+              <div class="project-panel-inner">
+                <div class="project-panel-body">
+                  <dl class="project-facts">
+                    <div><dt>Problem</dt><dd>High-performing machine learning models frequently act as black boxes, limiting transparency and trust in real-world decision-making.</dd></div>
+                    <div><dt>Approach</dt><dd>Conducted a structured analytical and comparative evaluation of trending Explainable AI (XAI) algorithms, contrasting their interpretability mechanisms, strengths, and trade-offs.</dd></div>
+                    <div><dt>Outcome</dt><dd>Communicated to the IEEE 3rd International Conference on Artificial Intelligence Trends and Pattern Recognition (ICAITPR), Hyderabad, India.</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-tags="computer-vision">
+            <h3 class="project-heading">
+              <button class="project-toggle" type="button" id="project-5-toggle" aria-expanded="false" aria-controls="project-5-panel" aria-labelledby="project-5-title" aria-describedby="project-5-status project-5-summary">
+                <span class="project-index">2024</span>
+                <span class="project-main">
+                  <span class="project-meta"><span class="project-type">B.Tech Project · Computer Vision</span><span class="status" data-state="done" id="project-5-status">Completed</span></span>
+                  <span class="project-title" id="project-5-title">Traffic Monitoring System using Python-OpenCV and YOLOv8</span>
+                  <span class="project-summary" id="project-5-summary">A computer vision-based vehicle detection, automated counting, and traffic flow monitoring system for intelligent transportation.</span>
+                  <span class="tags"><span>Python</span><span>OpenCV</span><span>YOLOv8</span><span>Computer Vision</span></span>
+                </span>
+                <span class="project-arrow" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="project-panel" id="project-5-panel" role="region" aria-labelledby="project-5-toggle">
+              <div class="project-panel-inner">
+                <div class="project-panel-body">
+                  <dl class="project-facts">
+                    <div><dt>Problem</dt><dd>Manual traffic monitoring is labor-intensive and difficult to scale for real-time intelligent transportation management.</dd></div>
+                    <div><dt>Approach</dt><dd>Implemented an image processing and real-time object detection pipeline using Python, OpenCV, and YOLOv8 to detect vehicles and automate traffic flow counting.</dd></div>
+                    <div><dt>Outcome</dt><dd>Delivered an automated traffic monitoring prototype for intelligent transportation applications, resulting in a published book chapter.</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="project-empty" hidden>
+            <p>No projects under this topic yet.</p>
+            <button class="link-button" type="button" data-filter="all">Show all projects</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="section container" id="updates">
       <div class="section-grid">
-        <div><p class="eyebrow">04 / ACADEMIC PROFILE</p><h2>Research, writing & learning.</h2></div>
+        <div><p class="eyebrow">04 / ACADEMIC PROFILE</p><h2>Research, writing &amp; learning.</h2></div>
         <div class="section-body">
-          <p>I am working on strengthening my foundations in machine learning, robotics, and research methodology. This section can be updated with your education, publications, conference presentations, awards, and research experience.</p>
+          <p>My academic background, research experience, publications, and honours in Computer Science and Artificial Intelligence.</p>
         </div>
+      </div>
+      <div class="profile-tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Academic profile">
+            <button class="tab" type="button" role="tab" id="tab-edu" aria-controls="panel-edu" aria-selected="true" tabindex="0">Education</button>
+            <button class="tab" type="button" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="false" tabindex="-1">Experience</button>
+            <button class="tab" type="button" role="tab" id="tab-pub" aria-controls="panel-pub" aria-selected="false" tabindex="-1">Publications</button>
+            <button class="tab" type="button" role="tab" id="tab-awd" aria-controls="panel-awd" aria-selected="false" tabindex="-1">Awards</button>
+        </div>
+          <div class="tab-panel" role="tabpanel" id="panel-edu" aria-labelledby="tab-edu" tabindex="0">
+            <p class="panel-heading">Education</p>
+            <ul class="entry-list">
+              <li class="entry">
+                <span class="entry-when">2024 – 2026</span>
+                <div class="entry-body">
+                  <h3>M.Tech in Computer Science and Engineering (Artificial Intelligence Specialization)</h3>
+                  <p class="entry-org">National Institute of Technology Silchar (NIT Silchar)</p>
+                  <p>8.30 CPI (First Class). Research on smart farming crop yield prediction using machine learning analytics, outlier detection, feature selection, and stacked ensemble learning.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2020 – 2024</span>
+                <div class="entry-body">
+                  <h3>B.Tech in Computer Science and Engineering (CSE)</h3>
+                  <p class="entry-org">Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal</p>
+                  <p>8.95 CPI (First Class with Distinction, College Topper). B.Tech project on a Traffic Monitoring System using Python-OpenCV and YOLOv8.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2020</span>
+                <div class="entry-body">
+                  <h3>Class XII (Pure Science — PCMB)</h3>
+                  <p class="entry-org">West Bengal Council of Higher Secondary Education (WBCHSE)</p>
+                  <p>86.8% (First Class).</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2018</span>
+                <div class="entry-body">
+                  <h3>Class X</h3>
+                  <p class="entry-org">Council for the Indian School Certificate Examinations (ICSE)</p>
+                  <p>89.8% (First Class).</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-exp" aria-labelledby="tab-exp" tabindex="0" hidden>
+            <p class="panel-heading">Experience</p>
+            <ul class="entry-list">
+              <li class="entry">
+                <span class="entry-when">2024 – 2026</span>
+                <div class="entry-body">
+                  <h3>M.Tech Research — Machine Learning &amp; Agricultural Informatics</h3>
+                  <p class="entry-org">Department of Computer Science and Engineering, NIT Silchar</p>
+                  <p>Conducted research in crop yield prediction using ML and AI, comparing 21 regression and ensemble models (SVR, Stacked SVR, Random Forest), missing value imputation methods, outlier detection (Mahalanobis Distance, Isolation Forest), and feature selection techniques for agricultural datasets.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2023 – 2024</span>
+                <div class="entry-body">
+                  <h3>Undergraduate Project Research — Computer Vision</h3>
+                  <p class="entry-org">B.Tech in CSE, MAKAUT, West Bengal</p>
+                  <p>Developed a computer vision-based traffic monitoring and vehicle detection system using Python, OpenCV, and YOLOv8 for automated vehicle counting and traffic flow analysis.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-pub" aria-labelledby="tab-pub" tabindex="0" hidden>
+            <p class="panel-heading">Publications</p>
+            <ul class="entry-list">
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>Smart Farming Using Machine Learning Analytics: A Crop Yield Prediction Model</h3>
+                  <p class="entry-org">Sukanya Saha and Saroj Kr. Biswas</p>
+                  <p>Published in World Conference on Computational Science and Technology (WcCST 2026), IEEE International Conference hosted by Chandigarh University.</p>
+                  <div class="entry-actions">
+                    <a class="text-link" href="https://doi.org/10.1109/WcCST67302.2026.11496219" target="_blank" rel="noreferrer">DOI <span>↗</span></a>
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@inproceedings{saha2026smart,
+  title        = {Smart Farming Using Machine Learning Analytics: A Crop Yield Prediction Model},
+  author       = {Saha, Sukanya and Biswas, Saroj Kr.},
+  booktitle    = {World Conference on Computational Science and Technology (WcCST 2026)},
+  organization = {IEEE},
+  year         = {2026},
+  doi          = {10.1109/WcCST67302.2026.11496219}
+}</pre>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>Effective Crop Yield Prediction Leveraging Missing Value Imputation: A Comparative Study</h3>
+                  <p class="entry-org">Sukanya Saha and Saroj Kr. Biswas</p>
+                  <p>Accepted in International Conference on Information, Implementation and Innovation in Technology (ICSCCC), IEEE International Conference hosted by NIT Jalandhar.</p>
+                  <div class="entry-actions">
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@inproceedings{saha2026imputation,
+  title        = {Effective Crop Yield Prediction Leveraging Missing Value Imputation: A Comparative Study},
+  author       = {Saha, Sukanya and Biswas, Saroj Kr.},
+  booktitle    = {International Conference on Information, Implementation and Innovation in Technology (ICSCCC)},
+  organization = {IEEE},
+  year         = {2026},
+  note         = {Accepted}
+}</pre>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>A Robust Data Preprocessing Intelligent Framework for Precision Crop Yield Prediction</h3>
+                  <p class="entry-org">Sukanya Saha and Saroj Kr. Biswas</p>
+                  <p>Submitted to Expert Systems with Applications, Elsevier.</p>
+                  <div class="entry-actions">
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@article{saha2026robust,
+  title   = {A Robust Data Preprocessing Intelligent Framework for Precision Crop Yield Prediction},
+  author  = {Saha, Sukanya and Biswas, Saroj Kr.},
+  journal = {Expert Systems with Applications},
+  publisher = {Elsevier},
+  year    = {2026},
+  note    = {Submitted}
+}</pre>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>Trending Explainable AI Algorithms and their Analytical Comparative Study</h3>
+                  <p class="entry-org">Sukanya Saha and Saroj Kr. Biswas</p>
+                  <p>Communicated to IEEE 3rd International Conference on Artificial Intelligence Trends and Pattern Recognition (ICAITPR), Hyderabad, India.</p>
+                  <div class="entry-actions">
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@inproceedings{saha2026xai,
+  title        = {Trending Explainable AI Algorithms and their Analytical Comparative Study},
+  author       = {Saha, Sukanya and Biswas, Saroj Kr.},
+  booktitle    = {IEEE 3rd International Conference on Artificial Intelligence Trends and Pattern Recognition (ICAITPR)},
+  address      = {Hyderabad, India},
+  organization = {IEEE},
+  year         = {2026},
+  note         = {Communicated}
+}</pre>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>EESCYP: An Ensemble Expert System for Crop Yield Prediction Using Advanced Data Preprocessing and Stacked Ensemble Learning</h3>
+                  <p class="entry-org">Sukanya Saha and Saroj Kr. Biswas</p>
+                  <p>Communicated to 2nd IEEE International Conference on Sustainability, Innovation &amp; Technology (ICSIT 2026), hosted by Symbiosis Institute of Technology, Nagpur.</p>
+                  <div class="entry-actions">
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@inproceedings{saha2026eescyp,
+  title        = {EESCYP: An Ensemble Expert System for Crop Yield Prediction Using Advanced Data Preprocessing and Stacked Ensemble Learning},
+  author       = {Saha, Sukanya and Biswas, Saroj Kr.},
+  booktitle    = {2nd IEEE International Conference on Sustainability, Innovation \&amp; Technology (ICSIT 2026)},
+  organization = {IEEE},
+  year         = {2026},
+  note         = {Communicated}
+}</pre>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>A Data-Driven Integrated Ensemble Learning Framework for Enhanced Crop Yield Prediction</h3>
+                  <p class="entry-org">Sukanya Saha and Saroj Kr. Biswas</p>
+                  <p>Communicated to IEEE 2026 Chandigarh Subsection International Conference (CHANDICON 2026), hosted by Punjab Engineering College, Chandigarh.</p>
+                  <div class="entry-actions">
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@inproceedings{saha2026integrated,
+  title        = {A Data-Driven Integrated Ensemble Learning Framework for Enhanced Crop Yield Prediction},
+  author       = {Saha, Sukanya and Biswas, Saroj Kr.},
+  booktitle    = {IEEE 2026 Chandigarh Subsection International Conference (CHANDICON 2026)},
+  organization = {IEEE},
+  year         = {2026},
+  note         = {Communicated}
+}</pre>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>Synergizing Data Refinement and Feature Selection: An Intelligent Infrastructure for High-Precision Crop Yield Analytics</h3>
+                  <p class="entry-org">Sukanya Saha and Saroj Kr. Biswas</p>
+                  <p>Submitted to Engineering Applications of Artificial Intelligence, Elsevier.</p>
+                  <div class="entry-actions">
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@article{saha2026synergizing,
+  title     = {Synergizing Data Refinement and Feature Selection: An Intelligent Infrastructure for High-Precision Crop Yield Analytics},
+  author    = {Saha, Sukanya and Biswas, Saroj Kr.},
+  journal   = {Engineering Applications of Artificial Intelligence},
+  publisher = {Elsevier},
+  year      = {2026},
+  note      = {Submitted}
+}</pre>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2024</span>
+                <div class="entry-body">
+                  <h3>Traffic Monitoring System using Python-OpenCV and YOLOv8 (Book Chapter)</h3>
+                  <p class="entry-org">Sukanya Saha</p>
+                  <p>Published book chapter based on B.Tech CSE project on computer vision-based traffic monitoring and vehicle detection.</p>
+                  <div class="entry-actions">
+                    <button class="link-button" type="button" data-copy-bibtex>Copy BibTeX</button>
+                    <span class="copy-status" role="status"></span>
+                  </div>
+                  <pre class="bibtex" hidden>@incollection{saha2024traffic,
+  title  = {Traffic Monitoring System using Python-OpenCV and YOLOv8},
+  author = {Saha, Sukanya},
+  year   = {2024},
+  note   = {Published Book Chapter (B.Tech Project)}
+}</pre>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-awd" aria-labelledby="tab-awd" tabindex="0" hidden>
+            <p class="panel-heading">Awards</p>
+            <ul class="entry-list">
+              <li class="entry">
+                <span class="entry-when">2026</span>
+                <div class="entry-body">
+                  <h3>Top Publication Record in CSE Department</h3>
+                  <p class="entry-org">National Institute of Technology Silchar (NIT Silchar)</p>
+                  <p>Recognized as departmental topper for achieving the highest number of quality publications in reputed international conferences and journals in the CSE Department.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2024</span>
+                <div class="entry-body">
+                  <h3>Qualified for M.Tech in CSE (Artificial Intelligence Specialization)</h3>
+                  <p class="entry-org">National Institute of Technology Silchar (NIT Silchar)</p>
+                  <p>Qualified for postgraduate admission to the M.Tech program in Computer Science and Engineering with Artificial Intelligence specialization.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-when">2024</span>
+                <div class="entry-body">
+                  <h3>B.Tech College Topper (8.95 CPI)</h3>
+                  <p class="entry-org">Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal</p>
+                  <p>Graduated First Class with Distinction in Computer Science and Engineering, securing the highest CGPA in the college.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
       </div>
     </section>
 
@@ -83,14 +507,51 @@
       <div class="container contact-inner">
         <p class="eyebrow">05 / CONTACT</p>
         <h2>Have an idea or opportunity?</h2>
-        <p>I'd be happy to connect about research, collaboration, and ideas in AI and robotics.</p>
-        <a class="button light" href="mailto:your.email@example.com">your.email@example.com <span>↗</span></a>
-        <div class="social-links"><a href="https://github.com/your-username" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/your-profile/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://scholar.google.com/" target="_blank" rel="noreferrer">Google Scholar ↗</a></div>
+        <p>I'd be happy to connect about research collaborations, teaching, and opportunities in Computer Science and Artificial Intelligence.</p>
+        <a class="button light" id="contactEmail" href="mailto:saha26082001@gmail.com">saha26082001@gmail.com <span>↗</span></a>
+
+        <!-- Draft a message: builds a mailto: link from the address in the button above, so change the
+             email once (in #contactEmail) and this form follows. No server needed. -->
+        <form class="composer" id="composer" novalidate aria-labelledby="composerTitle">
+          <h3 id="composerTitle">Draft a message</h3>
+          <fieldset>
+            <legend>What is it about?</legend>
+            <div class="chip-row">
+            <label class="chip-radio"><input type="radio" name="topic" value="Collaboration" data-placeholder="Hi Sukanya, I’m working on … and think our interests overlap around …" checked><span>Collaboration</span></label>
+            <label class="chip-radio"><input type="radio" name="topic" value="Research question" data-placeholder="Hi Sukanya, I read about your work on … and had a question about …"><span>Research question</span></label>
+            <label class="chip-radio"><input type="radio" name="topic" value="Opportunity" data-placeholder="Hi Sukanya, I’d like to tell you about a role, programme, or project that …"><span>Opportunity</span></label>
+            <label class="chip-radio"><input type="radio" name="topic" value="Just saying hi" data-placeholder="Hi Sukanya, I came across your portfolio and wanted to say …"><span>Just saying hi</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="cName">Your name <span class="field-optional">(optional)</span></label>
+            <input id="cName" type="text" autocomplete="name" maxlength="80" placeholder="Ada Lovelace">
+          </div>
+          <div class="field">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" rows="5" maxlength="1000" aria-describedby="cError" placeholder="Hi Sukanya, I’m working on … and think our interests overlap around …"></textarea>
+            <div class="field-meta">
+              <span class="field-error" id="cError" role="alert"></span>
+              <span class="field-count" id="cCount" aria-hidden="true">0 / 1000</span>
+            </div>
+          </div>
+          <div class="composer-actions">
+            <button class="button light" type="submit">Open in email app <span>↗</span></button>
+            <button class="button ghost" type="button" id="cCopy">Copy message</button>
+          </div>
+          <p class="composer-status" id="cStatus" role="status"></p>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="footer"><div class="container"><span>© <span id="year"></span> Sukanya Saha</span><span>Designed as a personal research portfolio.</span><a href="#home">Back to top ↑</a></div></footer>
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="motion-core.js" defer></script>
+  <script src="motion-sections.js" defer></script>
+  <script src="components.js" defer></script>
+  <script src="hologram.js" defer></script>
 </body>
 </html>
