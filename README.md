@@ -1,6 +1,6 @@
 # Sukanya Saha — Research Portfolio
 
-Personal academic and research portfolio for **Sukanya Saha**, M.Tech scholar in Artificial Intelligence (Computer Science and Engineering) at the **National Institute of Technology Silchar (NIT Silchar)**. The site showcases research across **Machine Learning**, **Smart Farming / Agricultural Informatics**, **Computer Vision**, and **Explainable AI**.
+Personal academic and research portfolio for **Sukanya Saha**, Ph.D. scholar in **Cyber-Physical Systems** (Robotics and Automation cluster) at the **Centre for Interdisciplinary and Convergent Technologies**, with an M.Tech in Artificial Intelligence (Computer Science and Engineering) from the **National Institute of Technology Silchar (NIT Silchar)**. The site showcases research across **Cyber-Physical Systems & Robotics / Automation**, **Machine Learning**, **Smart Farming / Agricultural Informatics**, **Computer Vision**, and **Explainable AI**.
 
 Built as a static, zero-build-step site for GitHub Pages (`https://sukuberger.github.io`).
 

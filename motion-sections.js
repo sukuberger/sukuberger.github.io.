@@ -181,6 +181,31 @@
     }
 
     // -------------------------------------------------------------------------
+    // 2b. Scroll-Scrubbed Gradient Windows (#about, #projects)
+    // -------------------------------------------------------------------------
+    gsap.utils.toArray(".scroll-grad-bg.scroll-grad-light").forEach(function (bgEl) {
+      const sectionEl = bgEl.closest("section");
+      if (!sectionEl || sectionEl.id === "contact") return;
+
+      gsap.fromTo(
+        bgEl,
+        { yPercent: -10, xPercent: 0 },
+        {
+          yPercent: 10,
+          xPercent: 0,
+          ease: easeScrub,
+          overwrite: "auto",
+          scrollTrigger: {
+            trigger: sectionEl,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+    });
+
+    // -------------------------------------------------------------------------
     // 3. #about Reveal & Desktop Editorial Column Depth
     // -------------------------------------------------------------------------
     const aboutEl = document.getElementById("about");
@@ -354,38 +379,43 @@
     }
 
     // -------------------------------------------------------------------------
-    // 6. #contact Reveal & Panel Settle Scrub
+    // 5b. #contact 3D Space Starfield Parallax (text/card kept 100% static)
     // -------------------------------------------------------------------------
     const contactEl = document.getElementById("contact");
     if (contactEl) {
-      const contactInner = contactEl.querySelector(".contact-inner");
-      const contactTargets = gsap.utils.toArray(
-        "#contact .contact-inner > *"
-      );
+      const contactStarsFar = contactEl.querySelector(".contact-stars-far");
+      const contactStarsNear = contactEl.querySelector(".contact-stars-near");
 
-      // clearProps: "transform" clears inline transform on .button.light and siblings on complete
-      createClampedReveal(contactEl, contactTargets, {
-        start: "clamp(top 84%)",
-        end: "bottom 15%",
-        y: 18,
-        duration: durBase,
-        ease: easeOut,
-        stagger: 0.06,
-        clearProps: "transform",
-      });
-
-      if (contactInner) {
+      if (contactStarsFar) {
         gsap.fromTo(
-          contactInner,
-          { y: 18 },
+          contactStarsFar,
+          { yPercent: -8 },
           {
-            y: 0,
+            yPercent: 8,
             ease: easeScrub,
             overwrite: "auto",
             scrollTrigger: {
               trigger: contactEl,
               start: "top bottom",
-              end: "clamp(bottom bottom)",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (contactStarsNear) {
+        gsap.fromTo(
+          contactStarsNear,
+          { yPercent: -20 },
+          {
+            yPercent: 20,
+            ease: easeScrub,
+            overwrite: "auto",
+            scrollTrigger: {
+              trigger: contactEl,
+              start: "top bottom",
+              end: "bottom top",
               scrub: true,
             },
           }
@@ -394,7 +424,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. .footer Clamped Bottom Reveal
+    // 6. .footer Clamped Bottom Reveal & 3D Space Parallax Depth
     // -------------------------------------------------------------------------
     const footerEl = document.querySelector(".footer");
     if (footerEl) {
@@ -406,6 +436,84 @@
         ease: easeSoft,
         stagger: 0,
       });
+
+      const footerStarsFar = footerEl.querySelector(".footer-stars-far");
+      const footerStarsNear = footerEl.querySelector(".footer-stars-near");
+      const footerHorizon = footerEl.querySelector(".footer-horizon");
+      const footerGridWrap = footerEl.querySelector(".footer-grid-wrap");
+
+      if (footerStarsFar) {
+        gsap.fromTo(
+          footerStarsFar,
+          { yPercent: -8 },
+          {
+            yPercent: 8,
+            ease: easeScrub,
+            overwrite: "auto",
+            scrollTrigger: {
+              trigger: footerEl,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (footerStarsNear) {
+        gsap.fromTo(
+          footerStarsNear,
+          { yPercent: -20 },
+          {
+            yPercent: 20,
+            ease: easeScrub,
+            overwrite: "auto",
+            scrollTrigger: {
+              trigger: footerEl,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (footerHorizon) {
+        gsap.fromTo(
+          footerHorizon,
+          { yPercent: -12, scale: 0.94 },
+          {
+            yPercent: 8,
+            scale: 1.06,
+            ease: easeScrub,
+            overwrite: "auto",
+            scrollTrigger: {
+              trigger: footerEl,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      if (footerGridWrap) {
+        gsap.fromTo(
+          footerGridWrap,
+          { yPercent: 10 },
+          {
+            yPercent: 0,
+            ease: easeScrub,
+            overwrite: "auto",
+            scrollTrigger: {
+              trigger: footerEl,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: true,
+            },
+          }
+        );
+      }
     }
   });
 })();
